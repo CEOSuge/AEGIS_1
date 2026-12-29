@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07120f">
+<title>AEGIS | Personal AI System</title>
+<style>
+:root{color-scheme:dark;--bg:#07120f;--panel:#101d19;--panel2:#142720;--line:#254438;--green:#39d69a;--mint:#a5f3d0;--muted:#91a99d;--text:#edf7f1;--amber:#f2c46d;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#173c30 0,transparent 45%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+header{padding:calc(18px + env(safe-area-inset-top)) 18px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#07120feF;backdrop-filter:blur(16px);z-index:3}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px}.sigil{width:42px;height:42px;border:1px solid var(--green);border-radius:13px;display:grid;place-items:center;color:var(--green);font-weight:800;font-size:20px;box-shadow:0 0 22px #39d69a22}.brand h1{font-size:18px;letter-spacing:.18em;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;margin-top:3px}.status{font-size:11px;color:var(--mint);border:1px solid var(--line);border-radius:99px;padding:7px 9px}
+main{max-width:760px;margin:auto;padding:18px 15px 130px}.hero{padding:18px 4px 20px}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--green);font-weight:700}.hero h2{font-size:27px;line-height:1.15;margin:9px 0}.hero p{color:var(--muted);line-height:1.5;margin:0;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 18px}.tile,.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px}.tile{padding:14px;min-height:92px}.tile .ico{color:var(--green);font-size:18px}.tile strong{display:block;margin:9px 0 3px;font-size:13px}.tile span{font-size:11px;color:var(--muted)}
+.panel{padding:15px;margin:12px 0}.panel h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px;color:var(--mint)}
+#chat{display:flex;flex-direction:column;gap:10px;max-height:370px;overflow:auto;padding:2px 1px}.msg{padding:11px 12px;border-radius:13px;max-width:94%;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.assistant{background:#162b23;border:1px solid #294d3d;align-self:flex-start}.user{background:#174936;align-self:flex-end}.stamp{font-size:9px;color:var(--muted);margin-top:5px}
+.composer{display:flex;gap:8px;margin-top:12px}.composer input{min-width:0;flex:1}.field,input,textarea,select{width:100%;background:#08140f;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;outline:none}.field:focus,input:focus,textarea:focus{border-color:var(--green)}
+button{border:1px solid var(--line);background:#17372a;color:var(--text);border-radius:11px;padding:11px 13px;font:600 12px inherit;cursor:pointer}button.primary{background:var(--green);color:#062016;border-color:var(--green);font-weight:800}button.ghost{background:#0b1712}button.warn{border-color:#765b2a;background:#382b13;color:#ffe0a0}button:active{transform:scale(.98)}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.actions button{font-size:11px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.list{display:flex;flex-direction:column;gap:8px}.item{padding:10px;border:1px solid var(--line);border-radius:10px;background:#0b1712;font-size:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}.item small{color:var(--muted);display:block;margin-top:3px}.empty{color:var(--muted);font-size:12px;padding:8px 0}
+.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:3px}.tabs button{white-space:nowrap}.tabs button.active{border-color:var(--green);color:var(--mint)}
+.note{color:var(--muted);font-size:11px;line-height:1.5}.danger{color:var(--red)}.good{color:var(--green)}.hidden{display:none!important}
+footer{position:fixed;bottom:0;left:0;right:0;padding:10px 15px calc(12px + env(safe-area-inset-bottom));background:#07120ff2;border-top:1px solid var(--line);backdrop-filter:blur(16px);z-index:4}.footin{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}.footin span{font-size:10px;color:var(--muted)}
+@media(min-width:620px){main{padding-top:25px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="sigil">A</div><div><h1>AEGIS</h1><small>PERSONAL INTELLIGENCE SYSTEM</small></div></div><div class="status" id="status">● LOCAL MODE</div></div></header>
+<main>
+<section class="hero"><div class="eyebrow">PHASE 01 / CORE FOUNDATION</div><h2>Good evening.<br>Systems are ready.</h2><p>Your private command center for tasks, notes, business thinking, financial records and future device integrations.</p></section>
+<div class="grid">
+<div class="tile"><div class="ico">◈</div><strong>Personal assistant</strong><span>Tasks, notes and recall</span></div>
+<div class="tile"><div class="ico">⌁</div><strong>Business intelligence</strong><span>Structured deal review</span></div>
+<div class="tile"><div class="ico">$</div><strong>Financial overview</strong><span>Manual expense ledger</span></div>
+<div class="tile"><div class="ico">⌂</div><strong>Smart home</strong><span>Integration-ready controls</span></div>
+</div>
+<section class="panel">
+<h3>Command interface</h3>
+<div id="chat" aria-live="polite"></div>
+<div class="composer"><input id="command" autocomplete="off" placeholder="Ask AEGIS or enter a command…"><button id="send" class="primary">SEND</button><button id="mic" title="Voice input">🎙</button><button id="voiceOut" title="Toggle spoken replies">🔊</button></div>
+<div class="actions"><button class="ghost" data-cmd="help">Help</button><button class="ghost" data-cmd="What are my tasks?">Tasks</button><button class="ghost" data-cmd="Show my financial summary">Finances</button><button class="ghost" data-cmd="Show smart home status">Smart home</button></div>
+<p class="note" id="voiceNote">Voice input depends on iOS Safari speech-recognition support and microphone permission. You can always type commands.</p>
+</section>
+<section class="panel"><h3>Pending approvals</h3><div id="approvals" class="list"><div class="empty">No actions awaiting approval.</div></div><p class="note">Sensitive actions must be explicitly approved. Phase 1 does not connect to external accounts or control physical devices.</p></section>
+<section class="panel"><h3>Workspace</h3><div class="tabs"><button class="active" data-tab="tasks">Tasks</button><button data-tab="memory">Memory</button><button data-tab="finance">Finance</button><button data-tab="notes">Notes</button><button data-tab="home">Smart home</button></div>
+<div id="workspace" style="margin-top:12px"></div></section>
+<section class="panel"><h3>Data & privacy</h3><p class="note">Phase 1 stores workspace data in this browser on this iPhone using local storage. It is not synced, encrypted as a vault, or backed up by AEGIS. Do not store passwords, banking credentials, account numbers or highly sensitive information here.</p><div class="actions"><button id="export">Export backup</button><button id="importBtn">Import backup</button><button id="clear" class="warn">Erase local data</button><input id="importFile" type="file" accept="application/json" class="hidden"></div></section>
+</main>
+<footer><div class="footin"><span>AEGIS v0.1 · LOCAL PROTOTYPE</span><span>AI CLOUD: NOT CONNECTED</span></div></footer>
+<script>
+(()=>{
+const KEY='aegis_phase1_v1';
+const fresh=()=>({tasks:[],memory:[],notes:[],expenses:[],approvals:[],home:{connected:false,devices:[]}});
+let db;
+try{db=JSON.parse(localStorage.getItem(KEY))||fresh()}catch{db=fresh()}
+const $=id=>document.getElementById(id);
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));render()};
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function message(who,text){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;const time=document.createElement('div');time.className='stamp';time.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});el.append(time);$('chat').append(el);$('chat').scrollTop=$('chat').scrollHeight}
+let voiceEnabled=true;
+function speak(t){if(!voiceEnabled||!('speechSynthesis' in window))return;try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=1;window.speechSynthesis.speak(u)}catch(e){}}
+function reply(t){message('assistant',t);speak(t)}
+function addTask(t){db.tasks.unshift({id:Date.now(),text:t,done:false,created:new Date().toISOString()});save()}
+function pending(label,detail){db.approvals.unshift({id:Date.now(),label,detail,status:'pending'});save();reply('This action requires your approval: '+label+'. Review it in Pending approvals. No external action has been executed.')}
+function command(raw){
+ const s=raw.trim();if(!s)return;message('user',s);$('command').value='';
+ const l=s.toLowerCase();
+ if(/^(help|what can you do|commands)$/.test(l)){reply('Phase 1 commands:\n• add task: Call the accountant\n• list tasks / show my tasks\n• complete task: Call the accountant\n• remember: preferred meeting time is mornings\n• recall: meeting time\n• note: TKF acquisition ideas\n• add expense: 24.50 lunch\n• show my financial summary\n• analyze business: paste a short deal description\n• show smart home status\n• request action: turn off living room lights\n\nThis version uses local command logic, not a connected generative AI model.');return}
+ if(l.startsWith('add task:')||l.startsWith('remind me to ')){let t=s.includes(':')?s.slice(s.indexOf(':')+1).trim():s.slice(13).trim();if(t){addTask(t);reply('Task saved locally: '+t)}else reply('Please provide the task after “add task:”.');return}
+ if(/^(list tasks|show my tasks|tasks)$/.test(l)){const open=db.tasks.filter(x=>!x.done);reply(open.length?'Your open tasks:\n'+open.map((x,i)=>(i+1)+'. '+x.text).join('\n'):'You have no open tasks.');return}
+ if(l.startsWith('complete task:')){const t=s.slice(s.indexOf(':')+1).trim().toLowerCase();const hit=db.tasks.find(x=>!x.done&&x.text.toLowerCase()===t)||db.tasks.find(x=>!x.done&&x.text.toLowerCase().includes(t));if(hit){hit.done=true;save();reply('Completed: '+hit.text)}else reply('I could not find a matching open task.');return}
+ if(l.startsWith('remember:')){const v=s.slice(9).trim();if(v){db.memory.unshift({id:Date.now(),text:v});save();reply('Saved to local memory: '+v)}return}
+ if(l.startsWith('recall:')){const q=l.slice(7).trim();const hits=db.memory.filter(x=>!q||x.text.toLowerCase().includes(q));reply(hits.length?'Relevant saved memory:\n'+hits.slice(0,8).map(x=>'• '+x.text).join('\n'):'No matching memory found.');return}
+ if(l.startsWith('note:')){const v=s.slice(5).trim();db.notes.unshift({id:Date.now(),text:v,created:new Date().toISOString()});save();reply('Note saved locally.');return}
+ if(l.startsWith('add expense:')){const v=s.slice(12).trim();const m=v.match(/^(\d+(?:\.\d{1,2})?)\s+(.+)$/);if(!m){reply('Use this format: add expense: 24.50 lunch');return}db.expenses.unshift({id:Date.now(),amount:Number(m[1]),description:m[2],date:new Date().toISOString()});save();reply('Expense recorded locally: $'+Number(m[1]).toFixed(2)+' — '+m[2]);return}
+ if(/financial summary|show finances|finance summary/.test(l)){const total=db.expenses.reduce((a,x)=>a+x.amount,0);reply('Local expense summary\nEntries: '+db.expenses.length+'\nRecorded expenses: $'+total.toFixed(2)+'\n\nThis is a manually entered expense log, not a bank connection, financial statement or investment recommendation.');return}
+ if(l.startsWith('analyze business:')){const d=s.slice(16).trim();if(!d){reply('Add a short description after “analyze business:”. Include asking price, revenue, earnings, assets and known risks.');return}reply('Business review worksheet\n\nDeal provided: '+d+'\n\nEvaluate before proceeding:\n1. Verify tax returns and bank statements.\n2. Normalize owner compensation and one-time expenses.\n3. Calculate SDE/EBITDA and purchase-price multiples.\n4. Review customer concentration and recurring demand.\n5. Inspect leases, assets, liabilities and working capital.\n6. Identify owner-dependence and transition risks.\n7. Stress-test debt service and downside scenarios.\n\nNo valuation conclusion is generated in this local prototype. Provide financial statements for a substantive analysis.');return}
+ if(/smart home status|show smart home/.test(l)){reply(db.home.connected?'A smart-home integration is marked connected. No devices are controlled in Phase 1.':'No smart-home platform is connected yet. Phase 1 is a planning interface only. Future integrations will require explicit device permissions and confirmation for consequential actions.');return}
+ if(l.startsWith('request action:')){const a=s.slice(15).trim();if(a){pending('External action request',a)}else reply('Describe the action after “request action:”.');return}
+ if(/send|transfer|pay|purchase|delete|unlock|disarm|open door|turn on|turn off/.test(l)){pending('Potentially sensitive operation',s);return}
+ reply('I can save tasks, notes and memory, track manually entered expenses, and show a business-review checklist. I do not yet have a connected AI model or external app integrations. Type “help” to see supported commands.');
+}
+function render(){
+ $('approvals').innerHTML=db.approvals.filter(x=>x.status==='pending').length?db.approvals.filter(x=>x.status==='pending').map(x=>`<div class="item"><div><b>${safe(x.label)}</b><small>${safe(x.detail)}</small></div><div class="actions"><button class="primary" data-approve="${x.id}">Approve</button><button data-reject="${x.id}">Reject</button></div></div>`).join(''):'<div class="empty">No actions awaiting approval.</div>';
+ document.querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>{const a=db.approvals.find(x=>x.id==b.dataset.approve);if(a){a.status='approved';save();reply('Approval recorded for “'+a.detail+'”. No external integration exists yet, so nothing was executed.')}})
+ document.querySelectorAll('[data-reject]').forEach(b=>b.onclick=()=>{const a=db.approvals.find(x=>x.id==b.dataset.reject);if(a){a.status='rejected';save();reply('Request rejected.')}})
+ const tab=document.querySelector('.tabs button.active')?.dataset.tab||'tasks';let out='';
+ if(tab==='tasks')out=db.tasks.length?db.tasks.map(x=>`<div class="item"><div>${x.done?'✓ ':'○ '}${safe(x.text)}<small>${x.done?'Completed':'Open'}</small></div>${x.done?'':`<button data-done="${x.id}">Done</button>`}</div>`).join(''):'<div class="empty">No tasks saved.</div>';
+ if(tab==='memory')out=db.memory.length?db.memory.map(x=>`<div class="item">${safe(x.text)}<button data-delmem="${x.id}">Delete</button></div>`).join(''):'<div class="empty">No saved memories.</div>';
+ if(tab==='finance')out=`<div class="note">Total manually recorded: <b>$${db.expenses.reduce((a,x)=>a+x.amount,0).toFixed(2)}</b></div>`+(db.expenses.length?db.expenses.map(x=>`<div class="item"><div>$${x.amount.toFixed(2)} — ${safe(x.description)}<small>${new Date(x.date).toLocaleDateString()}</small></div></div>`).join(''):'<div class="empty">No expenses recorded.</div>');
+ if(tab==='notes')out=db.notes.length?db.notes.map(x=>`<div class="item">${safe(x.text)}<small>${new Date(x.created).toLocaleDateString()}</small></div>`).join(''):'<div class="empty">No notes saved.</div>';
+ if(tab==='home')out='<div class="empty">No smart-home service is connected. This section is a placeholder; no device controls are active.</div>';
+ $('workspace').innerHTML=out;
+ $('workspace').querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{const x=db.tasks.find(t=>t.id==b.dataset.done);if(x)x.done=true;save()});
+ $('workspace').querySelectorAll('[data-delmem]').forEach(b=>b.onclick=()=>{db.memory=db.memory.filter(x=>x.id!=b.dataset.delmem);save()});
+}
+$('voiceOut').onclick=()=>{voiceEnabled=!voiceEnabled;$('voiceOut').textContent=voiceEnabled?'🔊':'🔇';if(!voiceEnabled&&'speechSynthesis' in window)window.speechSynthesis.cancel();else speak('Spoken responses enabled.')};
+$('send').onclick=()=>command($('command').value);
+$('command').addEventListener('keydown',e=>{if(e.key==='Enter')command($('command').value)});
+document.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>command(b.dataset.cmd));
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()});
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='aegis-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const d=JSON.parse(await f.text());if(!d||!Array.isArray(d.tasks)||!Array.isArray(d.memory)||!Array.isArray(d.notes)||!Array.isArray(d.expenses))throw Error();db={...fresh(),...d};save();reply('Backup imported.')}catch{alert('That file is not a valid AEGIS backup.')}};
+$('clear').onclick=()=>{if(confirm('Permanently erase AEGIS data stored in this browser on this iPhone?')){db=fresh();save();$('chat').innerHTML='';reply('Local data erased.')}};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){const rec=new SR();rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=1;$('mic').onclick=()=>{try{rec.start();$('status').textContent='● LISTENING'}catch{reply('Voice input is already active or unavailable.')}};rec.onresult=e=>{$('command').value=e.results[0][0].transcript;$('status').textContent='● LOCAL MODE';command($('command').value)};rec.onerror=()=>{$('status').textContent='● LOCAL MODE';reply('Voice recognition failed. Check microphone permission or use text input.');};rec.onend=()=>$('status').textContent='● LOCAL MODE';$('voiceNote').textContent='Tap the microphone and speak. Safari may request microphone permission; recognition availability depends on iOS/browser support.'}
+else{$('mic').onclick=()=>reply('Speech recognition is not available in this browser session. Use iPhone keyboard dictation or text commands.');$('voiceNote').textContent='Browser speech recognition is unavailable here. You can use the microphone on the iPhone keyboard for dictation, then tap Send.'}
+if(!localStorage.getItem(KEY)){message('assistant','AEGIS initialized. I am running in local prototype mode. I can manage local tasks, notes, memory and a manual expense log. Type “help” to begin.')}render();
+})();
+</script>
+</body></html>
